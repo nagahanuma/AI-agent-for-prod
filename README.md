@@ -498,7 +498,7 @@ TELEGRAM_CHAT_ID=1234567890
 That's it!
 The agent will now send healing reports directly to your Telegram.
 
-NOTIFICATION_WEBHOOK_URL=https://api.telegram.org/bot7123456789:AAFxxxxxx/sendMessage?chat_id=123456789
+NOTIFICATION_WEBHOOK_URL=
 
 
 
