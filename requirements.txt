@@ -1,0 +1,32 @@
+# =============================================================================
+# requirements.txt — Autonomous Self-Healing DevOps Agent
+# Pin minor versions for reproducibility; patch versions float for security.
+# =============================================================================
+
+# ── Core web framework (the agent's own API surface — Phase 5) ────────────────
+fastapi>=0.111,<1.0
+uvicorn[standard]>=0.30,<1.0
+
+# ── HTTP client (used for portfolio health-checks & webhook notifications) ────
+httpx>=0.27,<1.0
+
+# ── LLM providers ─────────────────────────────────────────────────────────────
+google-genai>=1.0                 # Gemini SDK (primary LLM) — replaces deprecated google-generativeai
+groq>=0.9,<1.0                    # Groq SDK (Llama-3.3 fallback)
+
+# ── Google API core (typed exception classes used in llm_router.py) ───────────
+google-api-core>=2.19,<3.0
+
+# ── Environment variable management ──────────────────────────────────────────
+python-dotenv>=1.0,<2.0
+
+# ── Async task scheduling (used in Phase 4 retry loop) ───────────────────────
+anyio>=4.4,<5.0
+
+# ── Testing (Phase 3) ─────────────────────────────────────────────────────────
+pytest>=8.2,<9.0
+pytest-asyncio>=0.23,<1.0
+httpx                             # already pinned above; also used by TestClient
+
+# ── Utilities ────────────────────────────────────────────────────────────────
+pydantic>=2.7,<3.0                # Used in Phase 5 request/response models
